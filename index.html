@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond — Global Brand Showcase & Verified Outlet Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090b10',
+            surface: '#11151f',
+            card: '#161b28',
+            borderDark: '#232a3d',
+            brandBlue: '#3b82f6',
+            brandGold: '#f59e0b',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #090b10;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090b10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232a3d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b82f6;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(59, 130, 246, 0.25); }
+      50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.35); }
+    }
+    .glow-badge {
+      animation: pulseGlow 3.5s infinite ease-in-out;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-500 selection:text-white">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-borderDark">
+    <div class="max-w-[1800px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Brand Logo & Stats Pill -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button id="logoHomeBtn" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-600 to-amber-500 p-[2px] shadow-lg group-hover:scale-105 transition-transform">
+            <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
+              <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <polygon points="5 3 19 12 5 21 5 3" fill="currentColor" class="text-blue-500/30"></polygon>
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="text-left">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-blue-100 to-amber-300 bg-clip-text text-transparent">BEYOND</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30">OUTLET</span>
+            </div>
+            <p class="text-[10px] text-slate-400 hidden sm:block">1,000 Brands · 5,000 Verified Collections</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="flex-1 max-w-2xl mx-2">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input 
+            id="globalSearchInput" 
+            type="text" 
+            placeholder="Search 1,000 global brands, cars, tablets, toys, outfits, pet gear..." 
+            class="w-full bg-surface border border-borderDark focus:border-blue-500 rounded-full pl-10 pr-24 py-2 text-sm text-slate-100 placeholder-slate-400 focus:outline-none transition-colors"
+          />
+          <button id="clearSearchBtn" class="hidden absolute right-14 text-xs text-slate-400 hover:text-white px-2 py-1">Clear</button>
+          <span class="hidden md:inline-flex absolute right-3 text-[10px] font-mono text-slate-400 bg-card px-2 py-0.5 rounded-full border border-borderDark">5,000 VID</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openDirectoryBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface hover:bg-card border border-borderDark text-xs sm:text-sm font-medium text-slate-200 transition-all">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+          </svg>
+          <span class="hidden lg:inline">1,000 Brand Channels</span>
+          <span class="lg:hidden">Brands</span>
+        </button>
+
+        <button id="openUploadModalBtn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all">
+          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>Upload & Claim Ownership</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- CATEGORY FILTER PILLS (All Human & Animal Needs) -->
+    <div class="border-t border-borderDark/70 bg-obsidian/90">
+      <div class="max-w-[1800px] mx-auto px-3 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryBar">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ACTIVE FILTER / CHANNEL BANNER (Shown when filtering by specific brand channel) -->
+  <div id="channelFilterBanner" class="hidden bg-gradient-to-r from-blue-950/60 via-surface to-amber-950/40 border-b border-blue-500/30">
+    <div class="max-w-[1800px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div id="bannerChannelAvatar" class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white"></div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 id="bannerChannelName" class="font-bold text-white text-base">Brand Name</h2>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">Verified Official Brand</span>
+          </div>
+          <p id="bannerChannelMeta" class="text-xs text-slate-300">Country · Category · 5 Exclusive Videos</p>
+        </div>
+      </div>
+      <button id="exitChannelFilterBtn" class="px-3 py-1.5 rounded-lg bg-card hover:bg-slate-800 border border-borderDark text-xs font-medium text-slate-200">
+        ← Back to All 5,000 Brand Videos
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN 3-COLUMN WATCH WORKSPACE -->
+  <main class="flex-1 max-w-[1800px] w-full mx-auto px-3 sm:px-5 py-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      
+      <!-- ========================================================= -->
+      <!-- LEFT PANEL (3 Cols on Desktop): SUGGESTED VIDEOS QUEUE     -->
+      <!-- ========================================================= -->
+      <aside class="lg:col-span-3 order-2 lg:order-1 bg-surface/90 border border-borderDark rounded-2xl p-3.5 flex flex-col lg:max-h-[calc(100vh-145px)] lg:sticky lg:top-[128px]">
+        <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-borderDark">
+          <div>
+            <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+              Up Next · Brand Showcases
+            </h2>
+            <p id="queueStatsLabel" class="text-[11px] text-slate-400">Showing curated matches from 5,000 videos</p>
+          </div>
+          <button id="shuffleQueueBtn" title="Shuffle Brand Feed" class="p-1.5 rounded-lg bg-card hover:bg-slate-800 border border-borderDark text-slate-300 hover:text-amber-400 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Suggested Video List -->
+        <div id="suggestedVideosList" class="space-y-2.5 overflow-y-auto pr-1 flex-1 max-h-[600px] lg:max-h-none">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Load More Button -->
+        <button id="loadMoreVideosBtn" class="mt-3 w-full py-2 rounded-xl bg-card hover:bg-slate-800 border border-borderDark text-xs font-semibold text-blue-400 transition-colors">
+          Load More Brand Releases (+15)
+        </button>
+      </aside>
+
+      <!-- ========================================================= -->
+      <!-- CENTER PANEL (6 Cols on Desktop): PLAYER + META + COMMENTS -->
+      <!-- ========================================================= -->
+      <section class="lg:col-span-6 order-1 lg:order-2 space-y-4">
+        
+        <!-- INTERACTIVE PRODUCT CINEMATIC VIDEO PLAYER -->
+        <div id="playerWrapper" class="relative rounded-2xl overflow-hidden bg-black border border-borderDark shadow-2xl group">
+          
+          <!-- HTML5 Animated Product Showcase Canvas -->
+          <div class="relative aspect-video w-full bg-slate-950 overflow-hidden">
+            <canvas id="productCanvas" class="w-full h-full block cursor-pointer"></canvas>
+
+            <!-- Top-left Live Brand Watermark & Anti-Piracy Lock -->
+            <div class="absolute top-3 left-3 flex items-center gap-2 pointer-events-none">
+              <span id="playerWatermarkBrand" class="px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>OFFICIAL BRAND STREAM</span>
+              </span>
+              <span class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-amber-500/20 backdrop-blur-md border border-amber-400/30 text-[10px] font-mono text-amber-300">
+                DRM · NO-COPY PROTECTED
+              </span>
+            </div>
+
+            <!-- Top-right "Trigger Ad Now" Simulator Button -->
+            <div class="absolute top-3 right-3 z-20">
+              <button id="triggerAdNowBtn" class="px-2.5 py-1 rounded-lg bg-amber-500/90 hover:bg-amber-400 text-slate-950 font-bold text-[11px] shadow-lg flex items-center gap-1 transition-transform active:scale-95">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/>
+                </svg>
+                <span>Simulate Mid-Roll Ad</span>
+              </button>
+            </div>
+
+            <!-- Center Big Play/Pause Overlay Icon -->
+            <button id="centerPlayOverlay" class="absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-auto">
+              <div class="w-16 h-16 rounded-full bg-blue-600/90 backdrop-blur-md flex items-center justify-center text-white shadow-2xl border border-white/20 transform hover:scale-110 transition-transform">
+                <svg id="centerPlayIcon" class="w-8 h-8 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </button>
+
+            <!-- ===================================================== -->
+            <!-- SUDDEN YOUTUBE-STYLE INTERRUPTING BRAND AD OVERLAY    -->
+            <!-- ===================================================== -->
+            <div id="adOverlay" class="hidden absolute inset-0 z-30 bg-slate-950/95 flex flex-col justify-between p-4 sm:p-6 animate-slide-up">
+              <!-- Ad Top Bar -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold text-[11px] tracking-wide uppercase">Sponsored · Ad</span>
+                  <span id="adSponsorName" class="text-xs sm:text-sm font-semibold text-white">Sponsor Brand</span>
+                  <span class="text-xs text-slate-400 hidden sm:inline">· Verified Global Partner</span>
+                </div>
+                <div class="text-xs font-mono text-amber-300 bg-white/10 px-2.5 py-1 rounded-lg">
+                  Ad ends in <span id="adTotalTimer">10</span>s
+                </div>
+              </div>
+
+              <!-- Ad Visual Showcase Body -->
+              <div class="my-auto flex flex-col sm:flex-row items-center gap-4 sm:gap-6 bg-gradient-to-r from-blue-950/80 via-slate-900 to-amber-950/60 border border-amber-400/30 rounded-2xl p-4 sm:p-6 shadow-2xl">
+                <div id="adVisualIcon" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-amber-400 to-blue-600 flex items-center justify-center text-4xl shadow-lg shrink-0">
+                  🛍️
+                </div>
+                <div class="flex-1 text-center sm:text-left">
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-amber-400 mb-1">EXCLUSIVE COLLECTION SPOTLIGHT</div>
+                  <h3 id="adHeadline" class="text-lg sm:text-2xl font-extrabold text-white mb-1.5">Upgrade Your Lifestyle Today</h3>
+                  <p id="adSubcopy" class="text-xs sm:text-sm text-slate-300 mb-3">Direct from the official global flagship outlet with worldwide express shipping.</p>
+                  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                    <button id="adCtaBtn" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition-colors">
+                      Shop Official Outlet ↗
+                    </button>
+                    <span id="adPromoCode" class="text-xs font-mono text-blue-300 bg-blue-950/80 px-2.5 py-1.5 rounded-lg border border-blue-500/30">CODE: BEYOND20</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ad Bottom Bar & Skip Button -->
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] text-slate-400">Ads support verified brand creators on Beyond</span>
+                <button id="skipAdBtn" disabled class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold text-xs sm:text-sm border border-white/15 flex items-center gap-2 transition-all">
+                  <span id="skipAdLabel">Skip Ad in 5s...</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CUSTOM PLAYER CONTROLS BAR -->
+          <div class="bg-surface/95 border-t border-borderDark px-3.5 py-2.5 space-y-2">
+            <!-- Timeline Scrubber with Mid-Roll Ad Marker -->
+            <div class="relative flex items-center">
+              <input id="timelineSlider" type="range" min="0" max="100" value="0" step="0.1" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500" />
+              <!-- Yellow Mid-roll Ad Cue Marker at 35% -->
+              <div title="Sponsored Ad Break" class="absolute left-[35%] w-2 h-2 rounded-full bg-amber-400 pointer-events-none shadow"></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-3">
+                <button id="playPauseBtn" class="text-white hover:text-blue-400 font-semibold flex items-center gap-1">
+                  <svg id="playPauseIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </button>
+
+                <button id="nextVideoBtn" title="Next Brand Video" class="text-slate-300 hover:text-white">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                  </svg>
+                </button>
+
+                <span class="font-mono text-[11px] text-slate-300">
+                  <span id="currentTimeLabel">0:00</span> / <span id="durationTimeLabel">2:45</span>
+                </span>
+
+                <span id="chapterPill" class="hidden sm:inline-block px-2 py-0.5 rounded bg-card border border-borderDark text-[11px] text-blue-300 truncate max-w-[180px]">
+                  01. Collection Reveal
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <button id="speedBtn" class="px-2 py-0.5 rounded bg-card hover:bg-slate-800 border border-borderDark font-mono text-[11px] text-slate-200">1.0x</button>
+                <button id="muteBtn" class="text-slate-300 hover:text-white">
+                  <svg id="volumeIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                  </svg>
+                </button>
+                <button id="fullscreenBtn" title="Fullscreen" class="text-slate-300 hover:text-white">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIDEO TITLE, VERIFIED BRAND CHANNEL BAR & INTERACTIONS -->
+        <div class="bg-surface border border-borderDark rounded-2xl p-4 space-y-3.5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span id="videoCategoryBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                  Cars & Mobility
+                </span>
+                <span id="videoCollectionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                  2026 Flagship Collection
+                </span>
+                <span class="text-xs text-slate-400" id="videoViewsDate">1.4M views · Premiered 2 days ago</span>
+              </div>
+              <h1 id="videoTitle" class="text-lg sm:text-xl font-extrabold text-white leading-snug">
+                Loading Brand Video...
+              </h1>
+            </div>
+          </div>
+
+          <!-- Brand Channel Row + Like / Dislike / Share / Ownership -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-borderDark">
+            
+            <!-- Brand Info & Subscribe -->
+            <div class="flex items-center gap-3">
+              <button id="viewChannelBtn" class="flex items-center gap-2.5 text-left group">
+                <div id="channelAvatar" class="w-11 h-11 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center font-bold text-white text-base shadow">
+                  B
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span id="channelName" class="font-bold text-sm sm:text-base text-white group-hover:text-blue-400 transition-colors">Brand Name</span>
+                    <!-- Verified Brand Gold/Blue Checkmark -->
+                    <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 20 20" fill="currentColor" title="Verified Official Brand">
+                      <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                  </div>
+                  <p id="channelSubscribers" class="text-xs text-slate-400">2.8M Followers · HQ: Germany</p>
+                </div>
+              </button>
+
+              <button id="subscribeBtn" class="ml-1 px-4 py-2 rounded-full bg-white text-slate-950 hover:bg-slate-200 font-bold text-xs sm:text-sm transition-all">
+                Follow Brand
+              </button>
+            </div>
+
+            <!-- Action Pills: Like, Dislike, Share, Copyright Badge -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center rounded-full bg-card border border-borderDark overflow-hidden">
+                <button id="likeBtn" class="flex items-center gap-1.5 px-3.5 py-2 hover:bg-slate-800 text-xs font-semibold text-slate-200 transition-colors">
+                  <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/>
+                  </svg>
+                  <span id="likeCount">48.2K</span>
+                </button>
+                <div class="w-[1px] h-5 bg-borderDark"></div>
+                <button id="dislikeBtn" class="flex items-center gap-1 px-3 py-2 hover:bg-slate-800 text-xs font-semibold text-slate-400 hover:text-slate-200 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14H5.236a2 2 0 01-1.789-2.894l3.5-7A2 2 0 018.736 3h4.018a2 2 0 01.485.06l3.76.94m-7 10v5a2 2 0 002 2h.096c.5 0 .905-.405.905-.904 0-.715.211-1.413.608-2.008L17 13V4m-7 10h2m5-10h2a2 2 0 012 2v6a2 2 0 01-2 2h-2.5"/>
+                  </svg>
+                  <span id="dislikeCount">142</span>
+                </button>
+              </div>
+
+              <button id="shareBtn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-card hover:bg-slate-800 border border-borderDark text-xs font-semibold text-slate-200 transition-colors">
+                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                </svg>
+                <span>Share</span>
+              </button>
+
+              <button id="verifyCopyrightQuickBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-xs font-mono text-emerald-300 transition-colors" title="Protected by Beyond Anti-Piracy Content ID">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Verified IP</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE COMMENTS & CUSTOMER REVIEWS SECTION -->
+        <div class="bg-surface border border-borderDark rounded-2xl p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+              <span>Viewer & Buyer Discussion</span>
+              <span id="commentCountBadge" class="px-2 py-0.5 rounded-full bg-card border border-borderDark text-xs font-mono text-blue-400">4</span>
+            </h3>
+            <span class="text-xs text-slate-400">Verified Community Feedback</span>
+          </div>
+
+          <!-- Add Comment Form -->
+          <form id="commentForm" class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-amber-500 to-blue-600 flex items-center justify-center font-bold text-xs text-white shrink-0">
+              YOU
+            </div>
+            <div class="flex-1 space-y-2">
+              <input 
+                id="commentInput" 
+                type="text" 
+                placeholder="Ask the brand about specs, shipping, materials, or share your review..." 
+                class="w-full bg-card border border-borderDark focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none"
+              />
+              <div class="flex justify-end">
+                <button type="submit" class="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white transition-colors">
+                  Post Comment
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Comments List -->
+          <div id="commentsList" class="space-y-3 pt-2 border-t border-borderDark/70">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- RIGHT PANEL (3 Cols on Desktop): VIDEO DESCRIPTION,       -->
+      <!-- PRODUCT SPECS, OFFICIAL OUTLET & COPYRIGHT CERTIFICATE    -->
+      <!-- ========================================================= -->
+      <aside class="lg:col-span-3 order-3 bg-surface/95 border border-borderDark rounded-2xl p-4 space-y-4 lg:max-h-[calc(100vh-145px)] lg:overflow-y-auto lg:sticky lg:top-[128px]">
+        
+        <!-- Official Outlet / Direct Purchase Card -->
+        <div class="rounded-xl bg-gradient-to-br from-blue-950/80 via-card to-amber-950/40 border border-blue-500/30 p-3.5 space-y-2.5 glow-badge">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3z"/>
+              </svg>
+              Official Brand Outlet
+            </span>
+            <span id="productPriceTag" class="text-base font-extrabold text-white">$1,299</span>
+          </div>
+          <p id="productSkuName" class="text-xs font-semibold text-slate-200">Product Flagship Edition</p>
+          <button id="buyDirectOutletBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-xs shadow-lg transition-all flex items-center justify-center gap-1.5">
+            <span>Order Direct from Brand Outlet</span>
+            <span>→</span>
+          </button>
+          <p class="text-[10px] text-slate-400 text-center">100% Authentic · Direct Manufacturer Warranty</p>
+        </div>
+
+        <!-- Video Description & Brand Story -->
+        <div class="space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Collection Description</h3>
+          <p id="videoDescriptionText" class="text-xs sm:text-[13px] text-slate-200 leading-relaxed whitespace-pre-line">
+            Loading product story...
+          </p>
+        </div>
+
+        <!-- Technical / Product Specifications Table -->
+        <div class="space-y-2 pt-2 border-t border-borderDark">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Product Specifications</h3>
+          <div id="productSpecsList" class="bg-card rounded-xl border border-borderDark divide-y divide-borderDark text-xs">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Video Chapters -->
+        <div class="space-y-2 pt-2 border-t border-borderDark">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Showcase Chapters</h3>
+          <div id="videoChaptersList" class="space-y-1.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Copyright & Anti-Piracy Ownership Certificate -->
+        <div class="rounded-xl bg-obsidian border border-emerald-500/30 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-emerald-400 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+              </svg>
+              COPYRIGHT OWNERSHIP LOCK
+            </span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono">ACTIVE</span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-snug">
+            Exclusive visual fingerprint registered to <strong id="copyrightOwnerName" class="text-slate-200">Brand</strong>. Re-uploading or cloning this footage is strictly blocked across Beyond.
+          </p>
+          <div class="bg-surface rounded-lg p-2 border border-borderDark">
+            <div class="text-[9px] uppercase text-slate-500 font-mono">SHA-256 CONTENT-ID FINGERPRINT</div>
+            <div id="copyrightHashValue" class="text-[10px] font-mono text-blue-300 break-all mt-0.5">
+              0x9f84c2a1b7e049d3812f6c5a4e9b10d7...
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: UPLOAD BRAND VIDEO & ANTI-PIRACY OWNERSHIP VERIFICATION      -->
+  <!-- ===================================================================== -->
+  <div id="uploadModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface border border-borderDark rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-slide-up">
+      <div class="p-5 border-b border-borderDark flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400">BEYOND CREATOR & BRAND STUDIO</span>
+          <h2 class="text-lg font-extrabold text-white">Upload New Collection & Mint Ownership ID</h2>
+        </div>
+        <button id="closeUploadModalBtn" class="p-2 rounded-lg bg-card hover:bg-slate-800 text-slate-400 hover:text-white">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- Anti-Piracy Notice Banner -->
+        <div class="rounded-xl bg-blue-950/50 border border-blue-500/30 p-3.5 flex items-start gap-3">
+          <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          <div class="text-xs text-slate-300 space-y-1">
+            <p class="font-semibold text-white">Zero-Tolerance Copyright & Anti-Clone Engine</p>
+            <p>Every video uploaded to Beyond is hashed with a unique SHA-256 Content-ID. Nobody can copy, re-upload, or clone another brand's video.</p>
+            <button id="testCopyBlockBtn" type="button" class="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 font-semibold text-[11px] transition-colors">
+              <span>⚠️ Test Copy-Upload Block (Simulate Duplicate Video)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Copyright Alert Box (Shown when duplicate is detected or upload succeeds) -->
+        <div id="uploadStatusAlert" class="hidden rounded-xl p-3.5 text-xs border"></div>
+
+        <!-- Upload Form -->
+        <form id="brandUploadForm" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Official Brand Channel Name *</label>
+              <input id="upBrandName" type="text" required placeholder="e.g., Aether Motors Zurich" class="w-full bg-card border border-borderDark focus:border-blue-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Product Category *</label>
+              <select id="upCategory" class="w-full bg-card border border-borderDark focus:border-blue-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none">
+                <option value="Cars & Mobility">Cars & Mobility</option>
+                <option value="Tablets & Tech">Tablets & Tech</option>
+                <option value="Toys & Kids">Toys & Kids</option>
+                <option value="Fashion & Cloths">Fashion & Cloths</option>
+                <option value="Foods & Gourmet">Foods & Gourmet</option>
+                <option value="Ornaments & Jewelry">Ornaments & Jewelry</option>
+                <option value="Pet & Animal Needs">Pet & Animal Needs</option>
+                <option value="Home & Living">Home & Living</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">New Collection Video Title *</label>
+            <input id="upVideoTitle" type="text" required placeholder="e.g., 2026 Solar Hyperion GT — Full Reveal & Interior Walkaround" class="w-full bg-card border border-borderDark focus:border-blue-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Outlet Retail Price *</label>
+              <input id="upPrice" type="text" required placeholder="e.g., $499 or $84,500" class="w-full bg-card border border-borderDark focus:border-blue-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Source Footage File / Master Hash</label>
+              <input id="upFileSignature" type="text" value="MASTER_RAW_4K_ORIGINAL_2026.MOV" class="w-full bg-card border border-borderDark focus:border-blue-500 rounded-xl px-3 py-2 text-xs font-mono text-amber-300 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Product Description & Materials</label>
+            <textarea id="upDescription" rows="3" required placeholder="Describe your new brand release, craftsmanship, specifications, and outlet availability..." class="w-full bg-card border border-borderDark focus:border-blue-500 rounded-xl px-3 py-2 text-sm text-white focus:outline-none"></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-2.5 pt-2">
+            <button type="button" id="cancelUploadBtn" class="px-4 py-2 rounded-xl bg-card hover:bg-slate-800 border border-borderDark text-xs font-semibold text-slate-300">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-xs font-bold text-white shadow-lg">
+              Verify Copyright & Publish to Beyond
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: 1,000 GLOBAL BRAND CHANNELS DIRECTORY                        -->
+  <!-- ===================================================================== -->
+  <div id="directoryModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface border border-borderDark rounded-2xl max-w-5xl w-full max-h-[88vh] flex flex-col shadow-2xl animate-slide-up">
+      <div class="p-5 border-b border-borderDark flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-blue-400">VERIFIED GLOBAL ECOSYSTEM</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">1,000 Official Brand Channels · 5,000 Videos</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="directorySearchInput" type="text" placeholder="Filter 1,000 brands by name or country..." class="bg-card border border-borderDark focus:border-blue-500 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none w-56 sm:w-64" />
+          <button id="closeDirectoryBtn" class="p-2 rounded-lg bg-card hover:bg-slate-800 text-slate-400 hover:text-white">✕</button>
+        </div>
+      </div>
+
+      <div id="directoryGrid" class="p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 overflow-y-auto flex-1">
+        <!-- Populated dynamically with all 1,000 brand channels -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC: 1,000 BRANDS, 5,000 VIDEOS, CANVAS PLAYER, ADS, IP -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -------------------------------------------------------------------
+      // 1. CATEGORIES (All Human & Animal Needs)
+      // -------------------------------------------------------------------
+      const CATEGORIES = [
+        { id: 'All', label: 'All Needs (5,000)', icon: '🌐' },
+        { id: 'Cars & Mobility', label: 'Cars & Mobility', icon: '🏎️' },
+        { id: 'Tablets & Tech', label: 'Tablets & Tech', icon: '📱' },
+        { id: 'Toys & Kids', label: 'Toys & Kids', icon: '🧸' },
+        { id: 'Fashion & Cloths', label: 'Fashion & Cloths', icon: '🧥' },
+        { id: 'Foods & Gourmet', label: 'Foods & Gourmet', icon: '🍱' },
+        { id: 'Ornaments & Jewelry', label: 'Ornaments & Jewelry', icon: '💎' },
+        { id: 'Pet & Animal Needs', label: 'Pet & Animal Needs', icon: '🐾' },
+        { id: 'Home & Living', label: 'Home & Living', icon: '🛋️' }
+      ];
+
+      // -------------------------------------------------------------------
+      // 2. DETERMINISTIC SEEDED GENERATOR FOR 1,000 BRANDS & 5,000 VIDEOS
+      // -------------------------------------------------------------------
+      const BRAND_PREFIXES = [
+        'Aether', 'Veloce', 'Krono', 'Lumina', 'Solis', 'Nordic', 'Apex', 'Zenith', 'Orbis', 'Valen',
+        'Kintsugi', 'Boreal', 'Veritas', 'Natura', 'Sora', 'Mizu', 'Titan', 'Elysian', 'Terra', 'Nova',
+        'Aurelia', 'Caelum', 'Stratos', 'Fjord', 'Kyoto', 'Milano', 'Geneva', 'Bavaria', 'Oslo', 'Seoul',
+        'Alpine', 'Pacific', 'Atlas', 'Orion', 'Pulse', 'Helios', 'Vanguard', 'Monarch', 'Artisan', 'PurePaw'
+      ];
+
+      const BRAND_SUFFIXES = [
+        'Motors', 'Dynamics', 'Labs', 'Atelier', 'Couture', 'Robotics', 'Gourmet', 'Jewelers', 'Pets', 'Living',
+        'Studios', 'Mobility', 'Tech', 'Playworks', 'Outfitters', 'Organics', 'Goldsmiths', 'Companion', 'Home', 'Global',
+        'Collective', 'Works', 'Craft', 'Design', 'Industries'
+      ];
+
+      const COUNTRIES = [
+        'Germany', 'Japan', 'Switzerland', 'Italy', 'United States', 'South Korea', 'Sweden', 'France',
+        'United Kingdom', 'Canada', 'Denmark', 'Netherlands', 'Spain', 'Australia', 'Singapore', 'Brazil'
+      ];
+
+      const CATEGORY_TEMPLATES = {
+        'Cars & Mobility': {
+          emoji: '🏎️',
+          colors: ['#2563eb', '#0f172a', '#38bdf8'],
+          products: ['Aero-EV Coupe GT', 'Hydro-Touring SUV', 'Carbon Urban Roadster', 'Autonomous Executive Van', 'Solar Grand Tourer'],
+          prices: ['$68,900', '$94,500', '$112,000', '$54,200', '$138,000'],
+          specs: [
+            ['Powertrain', 'Dual Solid-State Tri-Motor AWD'],
+            ['Range / Charge', '820 km WLTP · 10-80% in 11 min'],
+            ['Chassis', 'Monocoque Recycled Carbon-Aluminum'],
+            ['Outlet Warranty', '8-Year Global Battery & Drivetrain']
+          ]
+        },
+        'Tablets & Tech': {
+          emoji: '📱',
+          colors: ['#4f46e5', '#111827', '#818cf8'],
+          products: ['ProSlate OLED 13" Studio', 'FoldTab Ultra 5G', 'CanvasPad Paper-Color Pro', 'QuantumBook Mini Tablet', 'HoloDisplay Creator Slate'],
+          prices: ['$899', '$1,199', '$649', '$1,449', '$779'],
+          specs: [
+            ['Display', '13.2" Tandem Micro-OLED 144Hz'],
+            ['Processor', 'Neural-X9 3nm 16-Core Silicon'],
+            ['Stylus Latency', '0.8ms Zero-Parallax Magnetic Pen'],
+            ['Battery Life', '18 Hours Continuous Studio Use']
+          ]
+        },
+        'Toys & Kids': {
+          emoji: '🧸',
+          colors: ['#f59e0b', '#1e1b4b', '#fbbf24'],
+          products: ['STEM Modular Robo-Builder', 'Wooden Montessori Eco-Village', 'Interactive Dino Explorer Kit', 'Solar Space Station Playset', 'Plush AI Storyteller Bear'],
+          prices: ['$79', '$129', '$64', '$149', '$89'],
+          specs: [
+            ['Safety Standard', 'EN71 & ASTM F963 Non-Toxic Certified'],
+            ['Materials', 'FSC-Certified Beechwood & Bio-ABS'],
+            ['Age Group', '3–12 Years Interactive Learning'],
+            ['Battery / Power', 'USB-C Rechargeable Safe Cell']
+          ]
+        },
+        'Fashion & Cloths': {
+          emoji: '🧥',
+          colors: ['#ec4899', '#18181b', '#f472b6'],
+          products: ['Merino Storm-Shell Trench', 'Cashmere-Silk Knit Capsule', 'Zero-Stitch Tailored Blazer', 'Alpine Thermal Parka', 'Organic Selvedge Denim Set'],
+          prices: ['$340', '$520', '$410', '$680', '$245'],
+          specs: [
+            ['Textile', '100% Traceable Italian Merino & Mulberry Silk'],
+            ['Weather Rating', '20,000mm Breathable Hydro-Weave'],
+            ['Fit & Tailoring', '3D Ergonomic Architectural Cut'],
+            ['Origin', 'Hand-Finished in Milan & Kyoto']
+          ]
+        },
+        'Foods & Gourmet': {
+          emoji: '🍱',
+          colors: ['#10b981', '#064e3b', '#34d399'],
+          products: ['Single-Origin Ceremonial Matcha Tin', 'Artisan Truffle & Olive Harvest Box', 'Cold-Pressed Nordic Berry Elixir', 'Aged Balsamic & Saffron Reserve', 'Plant-Protein Chef Tasting Kit'],
+          prices: ['$48', '$115', '$39', '$92', '$65'],
+          specs: [
+            ['Certification', 'USDA Organic · Single-Estate Traceable'],
+            ['Shelf Life', '18 Months Nitrogen-Sealed Freshness'],
+            ['Allergens', 'Zero Preservatives · Non-GMO'],
+            ['Shipping', 'Temperature-Controlled Express Outlet']
+          ]
+        },
+        'Ornaments & Jewelry': {
+          emoji: '💎',
+          colors: ['#eab308', '#1c1917', '#fde047'],
+          products: ['18K Recycled Gold Celestial Cuff', 'Lab-Grown Diamond Solitaire Pendant', 'Hand-Carved Jade & Platinum Ring', 'Sapphire Horizon Chronograph', 'South Sea Pearl Drop Ornaments'],
+          prices: ['$1,450', '$2,890', '$1,920', '$4,200', '$1,180'],
+          specs: [
+            ['Precious Metal', '18K Solid Fairmined Gold / 950 Platinum'],
+            ['Gemstone Grade', 'VVS1 Clarity · GIA / IGI Certified'],
+            ['Craftsmanship', 'Master Goldsmith Hand-Set Micro-Pavé'],
+            ['Packaging', 'Velvet Vault Box + Ownership Certificate']
+          ]
+        },
+        'Pet & Animal Needs': {
+          emoji: '🐾',
+          colors: ['#f97316', '#1e293b', '#fb923c'],
+          products: ['Orthopedic Memory-Foam Pet Lounger', 'Smart GPS Health Collar Pro', 'Freeze-Dried Wild Salmon Feast', 'Modular Birch Cat Sky-Tower', 'Self-Cleaning Hydro Fountain'],
+          prices: ['$139', '$179', '$54', '$260', '$95'],
+          specs: [
+            ['Vet Approval', 'Developed with Veterinary Nutritionists'],
+            ['Materials', 'Hypoallergenic Chew-Resistant Weave'],
+            ['Smart Features', '24/7 Heart-Rate & Activity App Sync'],
+            ['Care', 'Machine-Washable Removable Covers']
+          ]
+        },
+        'Home & Living': {
+          emoji: '🛋️',
+          colors: ['#06b6d4', '#0f172a', '#22d3ee'],
+          products: ['Acoustic Walnut Lounge Chair', 'Circadian Smart ambient Lamp', 'HEPA-14 Whisper Air Purifier', 'Japanese Damascus Chef Knife Set', 'Modular Cloud Bouclé Sofa'],
+          prices: ['$1,150', '$220', '$390', '$310', '$2,490'],
+          specs: [
+            ['Craftsmanship', 'Kiln-Dried Sustainably Harvested Walnut'],
+            ['Smart Integration', 'Matter, HomeKit & Ambient Sensor'],
+            ['Dimensions', 'Ergonomic Architectural Proportions'],
+            ['Delivery', 'White-Glove Global Outlet Assembly']
+          ]
+        }
+      };
+
+      // Generate 1,000 Brand Channels and 5,000 Videos (5 videos per brand)
+      const ALL_BRANDS = [];
+      const ALL_VIDEOS = [];
+      const REGISTERED_HASHES = new Set();
+      const REGISTERED_TITLES = new Set();
+
+      function pseudoHash(str) {
+        let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        const hex1 = (h1 >>> 0).toString(16).padStart(8, '0');
+        const hex2 = (h2 >>> 0).toString(16).padStart(8, '0');
+        return `0x${hex1}${hex2}${(h1 ^ h2 >>> 0).toString(16).padStart(8, '0')}9f4b2c1a`;
+      }
+
+      const categoryKeys = Object.keys(CATEGORY_TEMPLATES);
+
+      for (let b = 0; b < 1000; b++) {
+        const prefix = BRAND_PREFIXES[b % BRAND_PREFIXES.length];
+        const suffix = BRAND_SUFFIXES[Math.floor(b / BRAND_PREFIXES.length) % BRAND_SUFFIXES.length];
+        const seriesNum = b >= 400 ? ` ${Math.floor(b / 100)}` : '';
+        const brandName = `${prefix} ${suffix}${seriesNum}`;
+        const country = COUNTRIES[b % COUNTRIES.length];
+        const primaryCat = categoryKeys[b % categoryKeys.length];
+        const followers = ((b * 37) % 890 + 12) / 10; // e.g., 1.2M to 90.1M
+
+        const brandObj = {
+          id: `brand-${b + 1}`,
+          name: brandName,
+          country,
+          category: primaryCat,
+          followers: `${followers.toFixed(1)}M`,
+          avatarText: prefix.slice(0, 2).toUpperCase(),
+          color: CATEGORY_TEMPLATES[primaryCat].colors[0],
+          videoCount: 5
+        };
+        ALL_BRANDS.push(brandObj);
+
+        // 5 Videos per brand = 5,000 videos total
+        for (let v = 0; v < 5; v++) {
+          const catKey = v === 0 ? primaryCat : categoryKeys[(b + v) % categoryKeys.length];
+          const tpl = CATEGORY_TEMPLATES[catKey];
+          const prodName = tpl.products[v % tpl.products.length];
+          const price = tpl.prices[v % tpl.prices.length];
+          const videoId = `vid-${b * 5 + v + 1}`;
+          const editionYear = 2026;
+          const title = `${brandName} — ${prodName} (${editionYear} New Collection Showcase)`;
+          const contentHash = pseudoHash(`${brandName}::${title}::${videoId}`);
+          const viewsNum = ((b * 13 + v * 97) % 950) + 15;
+          const durationSec = 135 + ((b + v * 19) % 180);
+
+          REGISTERED_HASHES.add(contentHash);
+          REGISTERED_TITLES.add(title.toLowerCase());
+
+          ALL_VIDEOS.push({
+            id: videoId,
+            brandId: brandObj.id,
+            brandName: brandObj.name,
+            brandCountry: country,
+            brandFollowers: brandObj.followers,
+            brandAvatar: brandObj.avatarText,
+            category: catKey,
+            emoji: tpl.emoji,
+            palette: tpl.colors,
+            title,
+            productName: prodName,
+            price,
+            views: `${viewsNum}K views`,
+            publishedAgo: `${(v + 1) * 2} days ago`,
+            durationSec,
+            likes: ((b * 7 + v * 31) % 85) + 4,
+            dislikes: ((b + v) % 9) + 1,
+            contentHash,
+            specs: tpl.specs,
+            description: `Official ${editionYear} Global Collection Premiere by ${brandName} (${country}).\n\nIn this studio showcase, our lead designers walk through the engineering, sustainable materials, and craftsmanship behind the all-new ${prodName}. Built to elevate everyday ${catKey.toLowerCase()} standards with direct-to-consumer outlet pricing.\n\n• Protected by Beyond Anti-Piracy Content-ID\n• Worldwide insured express delivery from ${brandName} Flagship Outlets.`,
+            chapters: [
+              { time: 0, label: '01. Collection Reveal & Silhouette' },
+              { time: Math.floor(durationSec * 0.28), label: '02. Materials & Craftsmanship' },
+              { time: Math.floor(durationSec * 0.62), label: '03. Real-World Performance Test' },
+              { time: Math.floor(durationSec * 0.85), label: '04. Official Outlet Pricing & Box' }
+            ],
+            comments: [
+              {
+                user: 'Elena Rostova',
+                badge: 'Verified Buyer',
+                time: '3 hours ago',
+                text: `Ordered the ${prodName} directly from ${brandName}'s outlet yesterday—the build quality shown in this video is unmatched!`,
+                likes: 42
+              },
+              {
+                user: 'Marcus Vance',
+                badge: 'Global Collector',
+                time: '1 day ago',
+                text: `Love how Beyond verifies the original brand footage so we never run into counterfeit knockoffs.`,
+                likes: 29
+              },
+              {
+                user: 'Kenji Takahashi',
+                badge: '',
+                time: '2 days ago',
+                text: `The attention to detail in chapter 2 is incredible. Worth every penny at ${price}.`,
+                likes: 18
+              }
+            ]
+          });
+        }
+      }
+
+      // Sponsored Ads Pool (Sudden YouTube-style Brand Commercials)
+      const SPONSOR_ADS = [
+        {
+          sponsor: 'Aether Motors Zurich',
+          icon: '🏎️',
+          headline: '2026 Aero-EV Coupe GT — Zero Emissions, Pure Thrill',
+          subcopy: 'Reserve yours direct from the Zurich Flagship Outlet with complimentary global delivery.',
+          code: 'AETHER2026'
+        },
+        {
+          sponsor: 'ProSlate Studio Tech',
+          icon: '📱',
+          headline: 'ProSlate OLED 13" — Thinnest Creator Tablet Ever Built',
+          subcopy: 'Includes free Magnetic Studio Stylus when ordered through Beyond Official Outlet.',
+          code: 'SLATEPRO15'
+        },
+        {
+          sponsor: 'PurePaw Companion Labs',
+          icon: '🐾',
+          headline: 'Smart GPS Health Collar & Orthopedic Lounger Bundle',
+          subcopy: 'Vet-engineered comfort and real-time wellness tracking for dogs & cats.',
+          code: 'PAWLOVE20'
+        },
+        {
+          sponsor: 'Aurelia Goldsmiths Geneva',
+          icon: '💎',
+          headline: '18K Recycled Gold Celestial Collection — Limited Release',
+          subcopy: 'GIA-certified brilliance crafted by Geneva master jewelers. Ships in velvet vault.',
+          code: 'GOLDVAULT'
+        }
+      ];
+
+      // -------------------------------------------------------------------
+      // 3. APPLICATION STATE
+      // -------------------------------------------------------------------
+      let state = {
+        selectedCategory: 'All',
+        searchQuery: '',
+        selectedBrandId: null,
+        currentVideo: ALL_VIDEOS[0],
+        visibleQueueLimit: 18,
+        isPlaying: true,
+        currentTime: 0,
+        playbackRate: 1.0,
+        isMuted: false,
+        likedVideos: new Set(),
+        dislikedVideos: new Set(),
+        followedBrands: new Set(),
+        adActive: false,
+        adTriggeredThisVideo: false,
+        adSkipCountdown: 5,
+        adTotalCountdown: 12,
+        adIntervalId: null
+      };
+
+      // -------------------------------------------------------------------
+      // 4. DOM REFERENCES
+      // -------------------------------------------------------------------
+      const categoryBar = document.getElementById('categoryBar');
+      const suggestedVideosList = document.getElementById('suggestedVideosList');
+      const queueStatsLabel = document.getElementById('queueStatsLabel');
+      const loadMoreVideosBtn = document.getElementById('loadMoreVideosBtn');
+      const globalSearchInput = document.getElementById('globalSearchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      // Player DOM
+      const productCanvas = document.getElementById('productCanvas');
+      const ctx = productCanvas.getContext('2d');
+      const timelineSlider = document.getElementById('timelineSlider');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const playPauseIcon = document.getElementById('playPauseIcon');
+      const centerPlayOverlay = document.getElementById('centerPlayOverlay');
+      const centerPlayIcon = document.getElementById('centerPlayIcon');
+      const currentTimeLabel = document.getElementById('currentTimeLabel');
+      const durationTimeLabel = document.getElementById('durationTimeLabel');
+      const chapterPill = document.getElementById('chapterPill');
+      const speedBtn = document.getElementById('speedBtn');
+      const muteBtn = document.getElementById('muteBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const playerWrapper = document.getElementById('playerWrapper');
+
+      // Ad Overlay DOM
+      const adOverlay = document.getElementById('adOverlay');
+      const adSponsorName = document.getElementById('adSponsorName');
+      const adTotalTimer = document.getElementById('adTotalTimer');
+      const adVisualIcon = document.getElementById('adVisualIcon');
+      const adHeadline = document.getElementById('adHeadline');
+      const adSubcopy = document.getElementById('adSubcopy');
+      const adPromoCode = document.getElementById('adPromoCode');
+      const skipAdBtn = document.getElementById('skipAdBtn');
+      const skipAdLabel = document.getElementById('skipAdLabel');
+      const triggerAdNowBtn = document.getElementById('triggerAdNowBtn');
+
+      // -------------------------------------------------------------------
+      // 5. UTILITY FUNCTIONS
+      // -------------------------------------------------------------------
+      function formatTime(seconds) {
+        const s = Math.max(0, Math.floor(seconds));
+        const mins = Math.floor(s / 60);
+        const secs = s % 60;
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        const colors = {
+          info: 'bg-surface border-blue-500/50 text-white',
+          success: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-100',
+          warning: 'bg-amber-950/95 border-amber-500/60 text-amber-100',
+          error: 'bg-rose-950/95 border-rose-500/60 text-rose-100'
+        };
+        toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-2xl text-xs font-semibold flex items-center gap-2.5 animate-slide-up max-w-sm ${colors[type] || colors.info}`;
+        toast.innerHTML = `<span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.3s ease';
+          setTimeout(() => toast.remove(), 300);
+        }, 3600);
+      }
+
+      // -------------------------------------------------------------------
+      // 6. FILTERING ENGINE (5,000 VIDEOS)
+      // -------------------------------------------------------------------
+      function getFilteredVideos() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return ALL_VIDEOS.filter(v => {
+          if (state.selectedBrandId && v.brandId !== state.selectedBrandId) return false;
+          if (!state.selectedBrandId && state.selectedCategory !== 'All' && v.category !== state.selectedCategory) return false;
+          if (q) {
+            return (
+              v.title.toLowerCase().includes(q) ||
+              v.brandName.toLowerCase().includes(q) ||
+              v.category.toLowerCase().includes(q) ||
+              v.productName.toLowerCase().includes(q) ||
+              v.brandCountry.toLowerCase().includes(q)
+            );
+          }
+          return true;
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 7. RENDER CATEGORY PILLS
+      // -------------------------------------------------------------------
+      function renderCategories() {
+        categoryBar.innerHTML = CATEGORIES.map(cat => {
+          const active = !state.selectedBrandId && state.selectedCategory === cat.id;
+          return `
+            <button 
+              data-cat="${cat.id}"
+              class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                active 
+                  ? 'bg-white text-slate-950 shadow-md' 
+                  : 'bg-card hover:bg-slate-800 text-slate-300 border border-borderDark'
+              }"
+            >
+              <span>${cat.icon}</span>
+              <span>${cat.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        categoryBar.querySelectorAll('.cat-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedBrandId = null;
+            document.getElementById('channelFilterBanner').classList.add('hidden');
+            state.selectedCategory = btn.dataset.cat;
+            state.visibleQueueLimit = 18;
+            renderCategories();
+            renderSuggestedQueue();
+          });
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 8. RENDER LEFT PANEL: SUGGESTED BRAND VIDEOS
+      // -------------------------------------------------------------------
+      function renderSuggestedQueue() {
+        const matches = getFilteredVideos();
+        const slice = matches.slice(0, state.visibleQueueLimit);
+
+        queueStatsLabel.textContent = `${matches.length.toLocaleString()} verified brand videos`;
+        loadMoreVideosBtn.classList.toggle('hidden', matches.length <= state.visibleQueueLimit);
+
+        if (slice.length === 0) {
+          suggestedVideosList.innerHTML = `
+            <div class="text-center py-8 px-3 text-xs text-slate-400">
+              No brand videos matched your filter. Try clearing your search.
+            </div>
+          `;
+          return;
+        }
+
+        suggestedVideosList.innerHTML = slice.map(vid => {
+          const isCurrent = vid.id === state.currentVideo.id;
+          return `
+            <div 
+              data-vid="${vid.id}" 
+              class="queue-item group cursor-pointer rounded-xl p-2 flex gap-2.5 transition-all border ${
+                isCurrent 
+                  ? 'bg-blue-600/15 border-blue-500/50 shadow-md' 
+                  : 'bg-card/60 hover:bg-card border-transparent hover:border-borderDark'
+              }"
+            >
+              <!-- Dynamic Brand Visual Thumbnail -->
+              <div 
+                class="relative w-28 h-16 rounded-lg shrink-0 flex flex-col items-center justify-center overflow-hidden border border-white/10"
+                style="background: linear-gradient(135deg, ${vid.palette[0]}, ${vid.palette[1]});"
+              >
+                <span class="text-2xl transform group-hover:scale-110 transition-transform">${vid.emoji}</span>
+                <span class="absolute bottom-1 right-1 px-1.5 py-0.2 rounded bg-black/80 font-mono text-[10px] text-white">
+                  ${formatTime(vid.durationSec)}
+                </span>
+                ${isCurrent ? '<span class="absolute top-1 left-1 px-1.5 py-0.2 rounded bg-blue-500 text-[9px] font-bold text-white">PLAYING</span>' : ''}
+              </div>
+
+              <!-- Video Meta -->
+              <div class="flex-1 min-w-0">
+                <h4 class="text-xs font-bold text-slate-100 group-hover:text-blue-400 line-clamp-2 leading-snug">
+                  ${vid.productName}
+                </h4>
+                <div class="flex items-center gap-1 mt-1">
+                  <span class="text-[11px] text-slate-300 truncate">${vid.brandName}</span>
+                  <svg class="w-3 h-3 text-amber-400 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                  </svg>
+                </div>
+                <div class="flex items-center justify-between text-[10px] text-slate-400 mt-0.5">
+                  <span>${vid.views}</span>
+                  <span class="text-amber-300 font-semibold">${vid.price}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        suggestedVideosList.querySelectorAll('.queue-item').forEach(el => {
+          el.addEventListener('click', () => {
+            const found = ALL_VIDEOS.find(item => item.id === el.dataset.vid);
+            if (found) selectVideo(found);
+          });
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 9. SELECT VIDEO & POPULATE CENTER + RIGHT PANELS
+      // -------------------------------------------------------------------
+      function selectVideo(video) {
+        stopAdOverlay();
+        state.currentVideo = video;
+        state.currentTime = 0;
+        state.isPlaying = true;
+        state.adTriggeredThisVideo = false;
+
+        // Update Center Panel Metadata
+        document.getElementById('playerWatermarkBrand').innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>${video.brandName.toUpperCase()} · OFFICIAL</span>
+        `;
+        document.getElementById('videoCategoryBadge').textContent = video.category;
+        document.getElementById('videoViewsDate').textContent = `${video.views} · Premiered ${video.publishedAgo}`;
+        document.getElementById('videoTitle').textContent = video.title;
+        document.getElementById('channelAvatar').textContent = video.brandAvatar;
+        document.getElementById('channelAvatar').style.background = `linear-gradient(135deg, ${video.palette[0]}, ${video.palette[2]})`;
+        document.getElementById('channelName').textContent = video.brandName;
+        document.getElementById('channelSubscribers').textContent = `${video.brandFollowers} Followers · HQ: ${video.brandCountry}`;
+
+        // Follow button state
+        updateFollowButtonUI();
+
+        // Like / Dislike counts
+        updateReactionButtonsUI();
+
+        // Duration label
+        durationTimeLabel.textContent = formatTime(video.durationSec);
+        timelineSlider.max = video.durationSec;
+        timelineSlider.value = 0;
+
+        // Update Right Panel (Description, Outlet Card, Specs, Chapters, Copyright ID)
+        document.getElementById('productPriceTag').textContent = video.price;
+        document.getElementById('productSkuName').textContent = `${video.productName} · Official Flagship`;
+        document.getElementById('videoDescriptionText').textContent = video.description;
+        document.getElementById('copyrightOwnerName').textContent = video.brandName;
+        document.getElementById('copyrightHashValue').textContent = video.contentHash;
+
+        document.getElementById('productSpecsList').innerHTML = video.specs.map(([k, val]) => `
+          <div class="px-3 py-2 flex items-center justify-between gap-2">
+            <span class="text-slate-400">${k}</span>
+            <span class="text-slate-100 font-medium text-right">${val}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('videoChaptersList').innerHTML = video.chapters.map(ch => `
+          <button data-seek="${ch.time}" class="chapter-btn w-full text-left px-3 py-2 rounded-xl bg-card hover:bg-slate-800 border border-borderDark flex items-center justify-between text-xs transition-colors">
+            <span class="text-slate-200 font-medium truncate">${ch.label}</span>
+            <span class="font-mono text-[11px] text-blue-400 shrink-0 ml-2">${formatTime(ch.time)}</span>
+          </button>
+        `).join('');
+
+        document.querySelectorAll('.chapter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.currentTime = Number(btn.dataset.seek);
+            state.isPlaying = true;
+            updatePlayPauseIcons();
+          });
+        });
+
+        // Render Comments
+        renderComments();
+        renderSuggestedQueue();
+        updatePlayPauseIcons();
+      }
+
+      function updateFollowButtonUI() {
+        const btn = document.getElementById('subscribeBtn');
+        const isFollowing = state.followedBrands.has(state.currentVideo.brandId);
+        if (isFollowing) {
+          btn.textContent = 'Following ✓';
+          btn.className = 'ml-1 px-4 py-2 rounded-full bg-card border border-blue-500/50 text-blue-300 font-bold text-xs sm:text-sm transition-all';
+        } else {
+          btn.textContent = 'Follow Brand';
+          btn.className = 'ml-1 px-4 py-2 rounded-full bg-white text-slate-950 hover:bg-slate-200 font-bold text-xs sm:text-sm transition-all';
+        }
+      }
+
+      function updateReactionButtonsUI() {
+        const vid = state.currentVideo;
+        const liked = state.likedVideos.has(vid.id);
+        const disliked = state.dislikedVideos.has(vid.id);
+        const likeBtn = document.getElementById('likeBtn');
+        const dislikeBtn = document.getElementById('dislikeBtn');
+
+        document.getElementById('likeCount').textContent = `${(vid.likes + (liked ? 0.1 : 0)).toFixed(1)}K`;
+        document.getElementById('dislikeCount').textContent = vid.dislikes + (disliked ? 1 : 0);
+
+        likeBtn.classList.toggle('bg-blue-600/20', liked);
+        likeBtn.classList.toggle('text-blue-300', liked);
+        dislikeBtn.classList.toggle('bg-rose-600/20', disliked);
+        dislikeBtn.classList.toggle('text-rose-300', disliked);
+      }
+
+      // -------------------------------------------------------------------
+      // 10. RENDER COMMENTS
+      // -------------------------------------------------------------------
+      function renderComments() {
+        const comments = state.currentVideo.comments;
+        document.getElementById('commentCountBadge').textContent = comments.length;
+        const list = document.getElementById('commentsList');
+
+        list.innerHTML = comments.map((c, idx) => `
+          <div class="flex items-start gap-3 p-2.5 rounded-xl bg-card/50 border border-borderDark/60">
+            <div class="w-8 h-8 rounded-full bg-slate-800 border border-borderDark flex items-center justify-center font-bold text-xs text-blue-300 shrink-0">
+              ${c.user.slice(0, 2).toUpperCase()}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-white">${c.user}</span>
+                ${c.badge ? `<span class="text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${c.badge}</span>` : ''}
+                <span class="text-[11px] text-slate-400">${c.time}</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-slate-200 mt-1 leading-relaxed">${c.text}</p>
+              <button data-cidx="${idx}" class="comment-like-btn mt-1.5 inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-blue-400">
+                <span>👍</span>
+                <span>${c.likes}</span>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('.comment-like-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.cidx);
+            state.currentVideo.comments[idx].likes += 1;
+            renderComments();
+          });
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 11. SUDDEN YOUTUBE-STYLE INTERRUPTING AD ENGINE
+      // -------------------------------------------------------------------
+      function triggerSuddenBrandAd() {
+        if (state.adActive) return;
+        state.adActive = true;
+        state.adTriggeredThisVideo = true;
+
+        const randomAd = SPONSOR_ADS[Math.floor(Math.random() * SPONSOR_ADS.length)];
+        adSponsorName.textContent = randomAd.sponsor;
+        adVisualIcon.textContent = randomAd.icon;
+        adHeadline.textContent = randomAd.headline;
+        adSubcopy.textContent = randomAd.subcopy;
+        adPromoCode.textContent = `CODE: ${randomAd.code}`;
+
+        state.adSkipCountdown = 5;
+        state.adTotalCountdown = 12;
+        skipAdBtn.disabled = true;
+        skipAdBtn.className = 'px-4 py-2 rounded-xl bg-slate-800 text-slate-400 font-semibold text-xs sm:text-sm border border-white/10 flex items-center gap-2 cursor-not-allowed';
+        skipAdLabel.textContent = `Skip Ad in ${state.adSkipCountdown}s...`;
+        adTotalTimer.textContent = state.adTotalCountdown;
+
+        adOverlay.classList.remove('hidden');
+
+        clearInterval(state.adIntervalId);
+        state.adIntervalId = setInterval(() => {
+          state.adSkipCountdown -= 1;
+          state.adTotalCountdown -= 1;
+          adTotalTimer.textContent = Math.max(0, state.adTotalCountdown);
+
+          if (state.adSkipCountdown > 0) {
+            skipAdLabel.textContent = `Skip Ad in ${state.adSkipCountdown}s...`;
+          } else {
+            skipAdBtn.disabled = false;
+            skipAdBtn.className = 'px-4 py-2 rounded-xl bg-white hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-2 cursor-pointer transition-colors';
+            skipAdLabel.textContent = 'Skip Ad';
+          }
+
+          if (state.adTotalCountdown <= 0) {
+            stopAdOverlay();
+          }
+        }, 1000);
+      }
+
+      function stopAdOverlay() {
+        clearInterval(state.adIntervalId);
+        state.adActive = false;
+        adOverlay.classList.add('hidden');
+      }
+
+      skipAdBtn.addEventListener('click', () => {
+        if (!skipAdBtn.disabled) {
+          stopAdOverlay();
+          showToast('Returned to Brand Collection Showcase', 'info');
+        }
+      });
+
+      triggerAdNowBtn.addEventListener('click', triggerSuddenBrandAd);
+
+      document.getElementById('adCtaBtn').addEventListener('click', () => {
+        showToast(`Opened ${adSponsorName.textContent} Official Outlet Offer!`, 'success');
+      });
+
+      // -------------------------------------------------------------------
+      // 12. INTERACTIVE HTML5 CANVAS PRODUCT SHOWCASE ANIMATION LOOP
+      // -------------------------------------------------------------------
+      function resizeCanvas() {
+        const rect = productCanvas.parentElement.getBoundingClientRect();
+        productCanvas.width = Math.max(320, Math.floor(rect.width * window.devicePixelRatio));
+        productCanvas.height = Math.max(180, Math.floor(rect.height * window.devicePixelRatio));
+      }
+      window.addEventListener('resize', resizeCanvas);
+
+      let lastFrameTime = performance.now();
+
+      function renderCanvasFrame(now) {
+        const dt = (now - lastFrameTime) / 1000;
+        lastFrameTime = now;
+
+        const vid = state.currentVideo;
+        if (state.isPlaying && !state.adActive) {
+          state.currentTime += dt * state.playbackRate;
+          if (state.currentTime >= vid.durationSec) {
+            state.currentTime = 0;
+            state.adTriggeredThisVideo = false;
+          }
+
+          // Trigger sudden YouTube-style mid-roll ad at 35% progress
+          const progressPct = state.currentTime / vid.durationSec;
+          if (!state.adTriggeredThisVideo && progressPct >= 0.35 && progressPct < 0.37) {
+            triggerSuddenBrandAd();
+          }
+
+          timelineSlider.value = state.currentTime;
+          currentTimeLabel.textContent = formatTime(state.currentTime);
+
+          // Update active chapter pill
+          let activeCh = vid.chapters[0];
+          for (const ch of vid.chapters) {
+            if (state.currentTime >= ch.time) activeCh = ch;
+          }
+          chapterPill.textContent = activeCh.label;
+        }
+
+        // Draw cinematic showcase graphics
+        const w = productCanvas.width;
+        const h = productCanvas.height;
+        const t = state.currentTime;
+
+        // Background gradient
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, vid.palette[1]);
+        grad.addColorStop(0.55, '#090b10');
+        grad.addColorStop(1, vid.palette[0]);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Animated studio light rings
+        const cx = w * 0.5;
+        const cy = h * 0.47;
+        const baseRadius = Math.min(w, h) * 0.25;
+
+        for (let i = 0; i < 3; i++) {
+          const pulse = Math.sin(t * 1.8 + i * 1.4) * 14;
+          ctx.beginPath();
+          ctx.arc(cx, cy, baseRadius + i * 34 + pulse, 0, Math.PI * 2);
+          ctx.strokeStyle = i === 0 ? 'rgba(245, 158, 11, 0.25)' : 'rgba(59, 130, 246, 0.16)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Floating Product Showcase Icon / Hero Render
+        const floatY = Math.sin(t * 2.4) * (h * 0.025);
+        ctx.save();
+        ctx.translate(cx, cy + floatY);
+        ctx.font = `${Math.floor(Math.min(w, h) * 0.22)}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(vid.emoji, 0, 0);
+        ctx.restore();
+
+        // Lower-third Studio Product Banner
+        const barH = h * 0.18;
+        ctx.fillStyle = 'rgba(9, 11, 16, 0.72)';
+        ctx.fillRect(0, h - barH, w, barH);
+
+        ctx.fillStyle = '#f59e0b';
+        ctx.font = `700 ${Math.max(11, Math.floor(h * 0.028))}px Inter, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.fillText(`${vid.brandName.toUpperCase()}  ·  ${vid.category.toUpperCase()}`, w * 0.04, h - barH * 0.58);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${Math.max(14, Math.floor(h * 0.042))}px Inter, sans-serif`;
+        ctx.fillText(`${vid.productName}  —  ${vid.price}`, w * 0.04, h - barH * 0.22);
+
+        requestAnimationFrame(renderCanvasFrame);
+      }
+
+      // -------------------------------------------------------------------
+      // 13. PLAYER CONTROLS EVENTS
+      // -------------------------------------------------------------------
+      function updatePlayPauseIcons() {
+        const path = state.isPlaying
+          ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+        playPauseIcon.innerHTML = path;
+        centerPlayIcon.innerHTML = path;
+      }
+
+      function togglePlayPause() {
+        if (state.adActive) return;
+        state.isPlaying = !state.isPlaying;
+        updatePlayPauseIcons();
+      }
+
+      playPauseBtn.addEventListener('click', togglePlayPause);
+      centerPlayOverlay.addEventListener('click', togglePlayPause);
+      productCanvas.addEventListener('click', togglePlayPause);
+
+      timelineSlider.addEventListener('input', (e) => {
+        state.currentTime = Number(e.target.value);
+        currentTimeLabel.textContent = formatTime(state.currentTime);
+      });
+
+      document.getElementById('nextVideoBtn').addEventListener('click', () => {
+        const idx = ALL_VIDEOS.findIndex(v => v.id === state.currentVideo.id);
+        const next = ALL_VIDEOS[(idx + 1) % ALL_VIDEOS.length];
+        selectVideo(next);
+      });
+
+      speedBtn.addEventListener('click', () => {
+        const speeds = [1.0, 1.25, 1.5, 2.0];
+        const nextIdx = (speeds.indexOf(state.playbackRate) + 1) % speeds.length;
+        state.playbackRate = speeds[nextIdx];
+        speedBtn.textContent = `${state.playbackRate.toFixed(2).replace('.00', '.0')}x`;
+      });
+
+      muteBtn.addEventListener('click', () => {
+        state.isMuted = !state.isMuted;
+        muteBtn.classList.toggle('text-rose-400', state.isMuted);
+        showToast(state.isMuted ? 'Studio Audio Muted' : 'Studio Audio Unmuted', 'info');
+      });
+
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          playerWrapper.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // 14. SOCIAL & OUTLET INTERACTIONS
+      // -------------------------------------------------------------------
+      document.getElementById('subscribeBtn').addEventListener('click', () => {
+        const bid = state.currentVideo.brandId;
+        if (state.followedBrands.has(bid)) {
+          state.followedBrands.delete(bid);
+          showToast(`Unfollowed ${state.currentVideo.brandName}`, 'info');
+        } else {
+          state.followedBrands.add(bid);
+          showToast(`Following ${state.currentVideo.brandName} Official Channel!`, 'success');
+        }
+        updateFollowButtonUI();
+      });
+
+      document.getElementById('likeBtn').addEventListener('click', () => {
+        const id = state.currentVideo.id;
+        state.dislikedVideos.delete(id);
+        if (state.likedVideos.has(id)) state.likedVideos.delete(id);
+        else state.likedVideos.add(id);
+        updateReactionButtonsUI();
+      });
+
+      document.getElementById('dislikeBtn').addEventListener('click', () => {
+        const id = state.currentVideo.id;
+        state.likedVideos.delete(id);
+        if (state.dislikedVideos.has(id)) state.dislikedVideos.delete(id);
+        else state.dislikedVideos.add(id);
+        updateReactionButtonsUI();
+      });
+
+      document.getElementById('shareBtn').addEventListener('click', () => {
+        const shareUrl = `https://beyond.outlet/watch/${state.currentVideo.id}`;
+        const temp = document.createElement('input');
+        temp.value = shareUrl;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+        showToast(`Verified Brand Link Copied: ${shareUrl}`, 'success');
+      });
+
+      document.getElementById('buyDirectOutletBtn').addEventListener('click', () => {
+        showToast(`Redirecting to ${state.currentVideo.brandName} Verified Outlet (${state.currentVideo.price})`, 'success');
+      });
+
+      document.getElementById('verifyCopyrightQuickBtn').addEventListener('click', () => {
+        showToast(`Verified IP Owner: ${state.currentVideo.brandName} · Hash ${state.currentVideo.contentHash.slice(0, 14)}...`, 'success');
+      });
+
+      // Comment Form Submission
+      document.getElementById('commentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('commentInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        state.currentVideo.comments.unshift({
+          user: 'You (Beyond Member)',
+          badge: 'Verified Member',
+          time: 'Just now',
+          text,
+          likes: 1
+        });
+        input.value = '';
+        renderComments();
+        showToast('Comment posted to brand showcase', 'success');
+      });
+
+      // -------------------------------------------------------------------
+      // 15. SEARCH, SHUFFLE & LOAD MORE
+      // -------------------------------------------------------------------
+      globalSearchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        state.visibleQueueLimit = 18;
+        renderSuggestedQueue();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        globalSearchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderSuggestedQueue();
+      });
+
+      loadMoreVideosBtn.addEventListener('click', () => {
+        state.visibleQueueLimit += 15;
+        renderSuggestedQueue();
+      });
+
+      document.getElementById('shuffleQueueBtn').addEventListener('click', () => {
+        const pool = getFilteredVideos();
+        if (pool.length > 0) {
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          selectVideo(pick);
+          showToast(`Jumped to ${pick.brandName} (${pick.category})`, 'info');
+        }
+      });
+
+      document.getElementById('logoHomeBtn').addEventListener('click', () => {
+        state.selectedBrandId = null;
+        state.selectedCategory = 'All';
+        state.searchQuery = '';
+        globalSearchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        document.getElementById('channelFilterBanner').classList.add('hidden');
+        renderCategories();
+        selectVideo(ALL_VIDEOS[0]);
+      });
+
+      // View Specific Brand Channel
+      function openBrandChannel(brandId) {
+        const brand = ALL_BRANDS.find(b => b.id === brandId);
+        if (!brand) return;
+        state.selectedBrandId = brand.id;
+        state.visibleQueueLimit = 18;
+
+        const banner = document.getElementById('channelFilterBanner');
+        banner.classList.remove('hidden');
+        document.getElementById('bannerChannelAvatar').textContent = brand.avatarText;
+        document.getElementById('bannerChannelName').textContent = brand.name;
+        document.getElementById('bannerChannelMeta').textContent = `HQ: ${brand.country} · Primary Category: ${brand.category} · ${brand.followers} Followers · ${brand.videoCount} Official Videos`;
+
+        renderCategories();
+        renderSuggestedQueue();
+
+        const brandVids = ALL_VIDEOS.filter(v => v.brandId === brand.id);
+        if (brandVids.length > 0) selectVideo(brandVids[0]);
+      }
+
+      document.getElementById('viewChannelBtn').addEventListener('click', () => {
+        openBrandChannel(state.currentVideo.brandId);
+      });
+
+      document.getElementById('exitChannelFilterBtn').addEventListener('click', () => {
+        state.selectedBrandId = null;
+        document.getElementById('channelFilterBanner').classList.add('hidden');
+        renderCategories();
+        renderSuggestedQueue();
+      });
+
+      // -------------------------------------------------------------------
+      // 16. MODAL 1: UPLOAD & COPYRIGHT ANTI-PIRACY ENGINE
+      // -------------------------------------------------------------------
+      const uploadModal = document.getElementById('uploadModal');
+      const uploadStatusAlert = document.getElementById('uploadStatusAlert');
+
+      document.getElementById('openUploadModalBtn').addEventListener('click', () => {
+        uploadStatusAlert.classList.add('hidden');
+        uploadModal.classList.remove('hidden');
+      });
+
+      function closeUploadModal() {
+        uploadModal.classList.add('hidden');
+      }
+      document.getElementById('closeUploadModalBtn').addEventListener('click', closeUploadModal);
+      document.getElementById('cancelUploadBtn').addEventListener('click', closeUploadModal);
+
+      // Simulate someone trying to copy & re-upload an existing video
+      document.getElementById('testCopyBlockBtn').addEventListener('click', () => {
+        const target = state.currentVideo;
+        document.getElementById('upBrandName').value = 'CopyCat Knockoff Store';
+        document.getElementById('upVideoTitle').value = target.title;
+        document.getElementById('upFileSignature').value = target.contentHash;
+        document.getElementById('upPrice').value = '$19.99';
+        document.getElementById('upDescription').value = 'Re-uploaded copy of brand collection video.';
+
+        uploadStatusAlert.className = 'rounded-xl p-3.5 text-xs border bg-rose-950/90 border-rose-500 text-rose-100 space-y-1 animate-slide-up';
+        uploadStatusAlert.innerHTML = `
+          <div class="font-extrabold text-rose-300 flex items-center gap-1.5">
+            <span>🚫 COPYRIGHT VIOLATION BLOCKED — DUPLICATE CONTENT DETECTED</span>
+          </div>
+          <p>Upload rejected! The video fingerprint <span class="font-mono text-amber-300">${target.contentHash.slice(0, 18)}...</span> and title are legally owned by <strong>${target.brandName}</strong>. Nobody can copy or re-upload existing videos on Beyond.</p>
+        `;
+        uploadStatusAlert.classList.remove('hidden');
+        showToast('Copyright Protection Blocked Duplicate Upload!', 'error');
+      });
+
+      // Handle Authentic Brand Upload
+      document.getElementById('brandUploadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const brandName = document.getElementById('upBrandName').value.trim();
+        const category = document.getElementById('upCategory').value;
+        const title = document.getElementById('upVideoTitle').value.trim();
+        const price = document.getElementById('upPrice').value.trim();
+        const fileSig = document.getElementById('upFileSignature').value.trim();
+        const description = document.getElementById('upDescription').value.trim();
+
+        // Check if title or hash matches existing registered content
+        if (REGISTERED_TITLES.has(title.toLowerCase()) || REGISTERED_HASHES.has(fileSig)) {
+          const original = ALL_VIDEOS.find(v => v.title.toLowerCase() === title.toLowerCase() || v.contentHash === fileSig);
+          const ownerName = original ? original.brandName : 'Verified Original Brand';
+          uploadStatusAlert.className = 'rounded-xl p-3.5 text-xs border bg-rose-950/90 border-rose-500 text-rose-100 space-y-1 animate-slide-up';
+          uploadStatusAlert.innerHTML = `
+            <div class="font-extrabold text-rose-300">🚫 COPYRIGHT VIOLATION DETECTED</div>
+            <p>This video cannot be uploaded because identical footage or title already belongs to <strong>${ownerName}</strong>.</p>
+          `;
+          uploadStatusAlert.classList.remove('hidden');
+          showToast('Upload Blocked: Copyright Ownership Conflict', 'error');
+          return;
+        }
+
+        // Mint new Content-ID Ownership & Publish
+        const newHash = pseudoHash(`${brandName}::${title}::${fileSig}::${Date.now()}`);
+        const tpl = CATEGORY_TEMPLATES[category] || CATEGORY_TEMPLATES['Tablets & Tech'];
+        const newBrandId = `brand-custom-${Date.now()}`;
+
+        const newVideo = {
+          id: `vid-custom-${Date.now()}`,
+          brandId: newBrandId,
+          brandName,
+          brandCountry: 'Global Flagship',
+          brandFollowers: '1.0M',
+          brandAvatar: brandName.slice(0, 2).toUpperCase(),
+          category,
+          emoji: tpl.emoji,
+          palette: tpl.colors,
+          title,
+          productName: title.split('—')[0].trim(),
+          price,
+          views: '1 view (Just Premiered)',
+          publishedAgo: 'Just now',
+          durationSec: 180,
+          likes: 1,
+          dislikes: 0,
+          contentHash: newHash,
+          specs: tpl.specs,
+          description: `${description}\n\n• Official Ownership Fingerprint: ${newHash}\n• Direct Outlet Price: ${price}`,
+          chapters: [
+            { time: 0, label: '01. Official Brand Premiere' },
+            { time: 60, label: '02. Design & Engineering Breakdown' },
+            { time: 130, label: '03. Outlet Availability' }
+          ],
+          comments: [
+            {
+              user: `${brandName} Official`,
+              badge: 'Verified Brand Owner',
+              time: 'Just now',
+              text: `Welcome to our official premiere on Beyond! Protected by SHA-256 Content-ID.`,
+              likes: 1
+            }
+          ]
+        };
+
+        ALL_BRANDS.unshift({
+          id: newBrandId,
+          name: brandName,
+          country: 'Global Flagship',
+          category,
+          followers: '1.0M',
+          avatarText: brandName.slice(0, 2).toUpperCase(),
+          color: tpl.colors[0],
+          videoCount: 1
+        });
+        ALL_VIDEOS.unshift(newVideo);
+        REGISTERED_HASHES.add(newHash);
+        REGISTERED_TITLES.add(title.toLowerCase());
+
+        closeUploadModal();
+        selectVideo(newVideo);
+        showToast(`Published & Minted Ownership ID for ${brandName}!`, 'success');
+      });
+
+      // -------------------------------------------------------------------
+      // 17. MODAL 2: 1,000 BRAND CHANNELS DIRECTORY
+      // -------------------------------------------------------------------
+      const directoryModal = document.getElementById('directoryModal');
+      const directoryGrid = document.getElementById('directoryGrid');
+      const directorySearchInput = document.getElementById('directorySearchInput');
+
+      function renderDirectory(filterText = '') {
+        const q = filterText.trim().toLowerCase();
+        const filtered = ALL_BRANDS.filter(b =>
+          !q || b.name.toLowerCase().includes(q) || b.country.toLowerCase().includes(q) || b.category.toLowerCase().includes(q)
+        );
+
+        // Render first 120 matching cards smoothly with count summary
+        const slice = filtered.slice(0, 120);
+        directoryGrid.innerHTML = slice.map(b => `
+          <button data-bid="${b.id}" class="dir-brand-card text-left p-3.5 rounded-xl bg-card hover:bg-slate-800 border border-borderDark hover:border-blue-500/50 transition-all flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs text-white shrink-0" style="background:${b.color}">
+              ${b.avatarText}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1">
+                <span class="font-bold text-xs text-white truncate">${b.name}</span>
+                <span class="text-amber-400 text-xs">✓</span>
+              </div>
+              <p class="text-[11px] text-slate-400 truncate">${b.category} · ${b.country}</p>
+              <p class="text-[10px] font-mono text-blue-400 mt-0.5">${b.followers} followers · ${b.videoCount} videos</p>
+            </div>
+          </button>
+        `).join('');
+
+        directoryGrid.querySelectorAll('.dir-brand-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            directoryModal.classList.add('hidden');
+            openBrandChannel(btn.dataset.bid);
+          });
+        });
+      }
+
+      document.getElementById('openDirectoryBtn').addEventListener('click', () => {
+        directorySearchInput.value = '';
+        renderDirectory();
+        directoryModal.classList.remove('hidden');
+      });
+
+      document.getElementById('closeDirectoryBtn').addEventListener('click', () => {
+        directoryModal.classList.add('hidden');
+      });
+
+      directorySearchInput.addEventListener('input', (e) => {
+        renderDirectory(e.target.value);
+      });
+
+      // -------------------------------------------------------------------
+      // 18. INITIALIZE APPLICATION ON WINDOW LOAD
+      // -------------------------------------------------------------------
+      window.onload = function () {
+        resizeCanvas();
+        renderCategories();
+        selectVideo(ALL_VIDEOS[0]);
+        requestAnimationFrame(renderCanvasFrame);
+      };
+    })();
+  </script>
+</body>
+</html>
